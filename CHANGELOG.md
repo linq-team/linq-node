@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.87.1](https://github.com/linq-team/linq-node/compare/v0.87.0...v0.87.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* clarify poll option creator and sender semantics ([7512d2d](https://github.com/linq-team/linq-node/commit/7512d2db5a2dcb445e1f6ce5519cef2164012cd1))
+
 ## [0.87.0](https://github.com/linq-team/linq-node/compare/v0.86.5...v0.87.0) (2026-11-30)
 
 
