@@ -1,4 +1,15 @@
 name: Release Please
+
+# DO NOT EDIT IN THE SDK REPO. This file is installed into linq-go, linq-node,
+# and linq-python by linq-sdks' build-sdks.yml and is overwritten on every
+# regeneration. Edit .github/sdk-workflows/release-please.yml in
+# linq-team/linq-sdks instead.
+#
+# Opens and updates the release PR, and cuts the release (tag + GitHub Release,
+# which the publish workflows act on) when that PR merges. It does not merge the
+# release PR: auto-merge-release.yml does, once the PR's CI run succeeds, so a
+# release never skips the `ci` check.
+
 on:
   push:
     branches:
@@ -10,50 +21,13 @@ permissions:
 
 jobs:
   release-please:
-    if: github.repository == 'linq-team/linq-node'
+    # Not on forks: they have no RELEASE_PLEASE_TOKEN.
+    if: github.repository_owner == 'linq-team'
     runs-on: ubuntu-latest
 
     steps:
+      # Pushes the release branch with RELEASE_PLEASE_TOKEN (not GITHUB_TOKEN)
+      # so the push triggers CI, which auto-merge-release.yml waits on.
       - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
-        id: release
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
-
-      # Merge the release PR as soon as release-please opens/updates it, so a
-      # code merge to main flows straight through to a tag + npm publish without
-      # a second manual merge. main has no required checks and the repo has
-      # "Allow auto-merge" disabled, so `gh pr merge --auto` is unavailable
-      # ("clean status" error) — merge directly instead. Only squash is enabled.
-      # When this merge lands, release-please runs again, cuts the GitHub
-      # Release, and publish-npm.yml publishes on the `release: published` event.
-      - name: Merge the release PR
-        if: ${{ steps.release.outputs.pr }}
-        env:
-          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
-          # This workflow never checks out the repo (release-please works via
-          # the API), so gh has no git context — point it at the repo explicitly.
-          GH_REPO: ${{ github.repository }}
-          # Pass the raw output through and parse it in the shell. Do NOT call
-          # fromJSON() here: on runs where release-please cuts the release there
-          # is no open PR, `pr` is empty, and fromJSON('') fails the whole
-          # workflow with a template error even though `if` skips the step.
-          RELEASE_PR: ${{ steps.release.outputs.pr }}
-        run: |
-          set -euo pipefail
-          N=$(jq -r '.number' <<< "$RELEASE_PR")
-          # This repo is public and allows forks. Merge only a same-repo PR, and
-          # bind the merge to the head commit read here so a push between this
-          # read and the merge is refused rather than merged.
-          read -r CROSS SHA < <(gh pr view "$N" \
-            --json isCrossRepository,headRefOid \
-            --jq '"\(.isCrossRepository) \(.headRefOid)"')
-          if [ "$CROSS" != false ]; then
-            echo "::error::Release PR #${N} is from a fork; not merging."
-            exit 1
-          fi
-          # The main ruleset requires reviews and only allows the merge-commit
-          # method, which the bot token cannot satisfy — merging needs an
-          # explicit admin bypass. Try a plain merge first so this keeps
-          # working if the policy is ever relaxed.
-          gh pr merge "$N" --squash --match-head-commit "$SHA" \
-            || gh pr merge "$N" --squash --admin --match-head-commit "$SHA"

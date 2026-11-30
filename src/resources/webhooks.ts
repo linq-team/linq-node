@@ -87,15 +87,18 @@ export interface MessageEventV2 {
   delivered_at?: string | null;
 
   /**
-   * When the sending device was first seen for this sender (the message time for a
-   * newly seen device). Absent for SMS/RCS and for outbound messages.
+   * When the sending device was first seen for this sender (this item's time for a
+   * newly seen device). Absent for SMS/RCS, for items from your own line, and when
+   * the device could not be identified.
    */
   device_first_seen_at?: string | null;
 
   /**
-   * An opaque identifier for the sending device. Pair it with `device_status` to
-   * tell a sender's devices apart, including after a new device has become `known`.
-   * Absent for SMS/RCS and for outbound messages.
+   * An opaque identifier for the sending device, stable per device and the same
+   * across messages, reactions and poll votes from it. Pair it with `device_status`
+   * to tell a sender's devices apart, including after a new device has become
+   * `known`. Absent for SMS/RCS, for items from your own line, and when the device
+   * could not be identified.
    */
   device_id?: string | null;
 
@@ -412,15 +415,18 @@ export interface MessagePayload {
   delivered_at?: string | null;
 
   /**
-   * When the sending device was first seen for this sender (the message time for a
-   * newly seen device). Absent for SMS/RCS and for outbound messages.
+   * When the sending device was first seen for this sender (this item's time for a
+   * newly seen device). Absent for SMS/RCS, for items from your own line, and when
+   * the device could not be identified.
    */
   device_first_seen_at?: string | null;
 
   /**
-   * An opaque identifier for the sending device. Pair it with `device_status` to
-   * tell a sender's devices apart, including after a new device has become `known`.
-   * Absent for SMS/RCS and for outbound messages.
+   * An opaque identifier for the sending device, stable per device and the same
+   * across messages, reactions and poll votes from it. Pair it with `device_status`
+   * to tell a sender's devices apart, including after a new device has become
+   * `known`. Absent for SMS/RCS, for items from your own line, and when the device
+   * could not be identified.
    */
   device_id?: string | null;
 
@@ -667,6 +673,30 @@ export interface ReactionEventBase {
    * Null otherwise.
    */
   custom_emoji?: string | null;
+
+  /**
+   * When the sending device was first seen for this sender (this item's time for a
+   * newly seen device). Absent for SMS/RCS, for items from your own line, and when
+   * the device could not be identified.
+   */
+  device_first_seen_at?: string | null;
+
+  /**
+   * An opaque identifier for the sending device, stable per device and the same
+   * across messages, reactions and poll votes from it. Pair it with `device_status`
+   * to tell a sender's devices apart, including after a new device has become
+   * `known`. Absent for SMS/RCS, for items from your own line, and when the device
+   * could not be identified.
+   */
+  device_id?: string | null;
+
+  /**
+   * The device a sender used, relative to devices we've seen from them before.
+   * `first_contact` = their first device (first message we've seen from this
+   * sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+   * for a sender who already had one (the account/SIM-takeover signal).
+   */
+  device_status?: 'first_contact' | 'known' | 'new' | null;
 
   /**
    * @deprecated DEPRECATED: Use from_handle instead. Phone number or email address
@@ -1301,6 +1331,11 @@ export interface MessageEditedWebhookEvent {
    *
    * Describes which part of a message was edited and when. Only text parts can be
    * edited. Only available for subscriptions using `webhook_version: "2026-02-03"`.
+   *
+   * Unlike `message.received`, reactions and poll events, an edit does not carry
+   * `device_id`: we cannot yet identify the device an edit came from. Any device on
+   * the sender's Apple ID can edit a message, so the original message's `device_id`
+   * does not tell you who made the edit.
    */
   data: MessageEditedWebhookEvent.Data;
 
@@ -1342,6 +1377,11 @@ export namespace MessageEditedWebhookEvent {
    *
    * Describes which part of a message was edited and when. Only text parts can be
    * edited. Only available for subscriptions using `webhook_version: "2026-02-03"`.
+   *
+   * Unlike `message.received`, reactions and poll events, an edit does not carry
+   * `device_id`: we cannot yet identify the device an edit came from. Any device on
+   * the sender's Apple ID can edit a message, so the original message's `device_id`
+   * does not tell you who made the edit.
    */
   export interface Data {
     /**
@@ -1671,6 +1711,30 @@ export namespace PollReceivedWebhookEvent {
     service: string;
 
     updated_at: string;
+
+    /**
+     * When the sending device was first seen for this sender (this item's time for a
+     * newly seen device). Absent for SMS/RCS, for items from your own line, and when
+     * the device could not be identified.
+     */
+    device_first_seen_at?: string | null;
+
+    /**
+     * An opaque identifier for the sending device, stable per device and the same
+     * across messages, reactions and poll votes from it. Pair it with `device_status`
+     * to tell a sender's devices apart, including after a new device has become
+     * `known`. Absent for SMS/RCS, for items from your own line, and when the device
+     * could not be identified.
+     */
+    device_id?: string | null;
+
+    /**
+     * The device a sender used, relative to devices we've seen from them before.
+     * `first_contact` = their first device (first message we've seen from this
+     * sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+     * for a sender who already had one (the account/SIM-takeover signal).
+     */
+    device_status?: 'first_contact' | 'known' | 'new' | null;
 
     /**
      * The line that created the poll (is_me=false for an inbound poll).
@@ -2262,6 +2326,30 @@ export namespace PollUpdatedWebhookEvent {
     service: string;
 
     /**
+     * When the sending device was first seen for this sender (this item's time for a
+     * newly seen device). Absent for SMS/RCS, for items from your own line, and when
+     * the device could not be identified.
+     */
+    device_first_seen_at?: string | null;
+
+    /**
+     * An opaque identifier for the sending device, stable per device and the same
+     * across messages, reactions and poll votes from it. Pair it with `device_status`
+     * to tell a sender's devices apart, including after a new device has become
+     * `known`. Absent for SMS/RCS, for items from your own line, and when the device
+     * could not be identified.
+     */
+    device_id?: string | null;
+
+    /**
+     * The device a sender used, relative to devices we've seen from them before.
+     * `first_contact` = their first device (first message we've seen from this
+     * sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+     * for a sender who already had one (the account/SIM-takeover signal).
+     */
+    device_status?: 'first_contact' | 'known' | 'new' | null;
+
+    /**
      * True when zero-day-retention applies to this update. Behavior differs by
      * `direction`: on an inbound update, `added_options[].text` is the real text a
      * participant just added; on an outbound update, it is empty — you already saw the
@@ -2538,6 +2626,30 @@ export namespace PollVoteAddedWebhookEvent {
     service: string;
 
     /**
+     * When the sending device was first seen for this sender (this item's time for a
+     * newly seen device). Absent for SMS/RCS, for items from your own line, and when
+     * the device could not be identified.
+     */
+    device_first_seen_at?: string | null;
+
+    /**
+     * An opaque identifier for the sending device, stable per device and the same
+     * across messages, reactions and poll votes from it. Pair it with `device_status`
+     * to tell a sender's devices apart, including after a new device has become
+     * `known`. Absent for SMS/RCS, for items from your own line, and when the device
+     * could not be identified.
+     */
+    device_id?: string | null;
+
+    /**
+     * The device a sender used, relative to devices we've seen from them before.
+     * `first_contact` = their first device (first message we've seen from this
+     * sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+     * for a sender who already had one (the account/SIM-takeover signal).
+     */
+    device_status?: 'first_contact' | 'known' | 'new' | null;
+
+    /**
      * True when this poll is on a zero-day-retention line. Votes are unaffected by
      * zero-day-retention — a vote choice is always persisted and delivered regardless
      * — this flag is informational only, telling you why this poll's other webhooks
@@ -2633,6 +2745,30 @@ export namespace PollVoteRemovedWebhookEvent {
     sender_handle: Shared.ChatHandle;
 
     service: string;
+
+    /**
+     * When the sending device was first seen for this sender (this item's time for a
+     * newly seen device). Absent for SMS/RCS, for items from your own line, and when
+     * the device could not be identified.
+     */
+    device_first_seen_at?: string | null;
+
+    /**
+     * An opaque identifier for the sending device, stable per device and the same
+     * across messages, reactions and poll votes from it. Pair it with `device_status`
+     * to tell a sender's devices apart, including after a new device has become
+     * `known`. Absent for SMS/RCS, for items from your own line, and when the device
+     * could not be identified.
+     */
+    device_id?: string | null;
+
+    /**
+     * The device a sender used, relative to devices we've seen from them before.
+     * `first_contact` = their first device (first message we've seen from this
+     * sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+     * for a sender who already had one (the account/SIM-takeover signal).
+     */
+    device_status?: 'first_contact' | 'known' | 'new' | null;
 
     /**
      * True when this poll is on a zero-day-retention line. Votes are unaffected by
