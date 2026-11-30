@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.87.0](https://github.com/linq-team/linq-node/compare/v0.86.5...v0.87.0) (2026-11-30)
+
+
+### Features
+
+* add device identification to webhooks for inbound messages and reactions ([18224ad](https://github.com/linq-team/linq-node/commit/18224ad99a3ee8f4b5083d1c26e65cd091518bf5))
+
 ## [0.86.5](https://github.com/linq-team/linq-node/compare/v0.86.4...v0.86.5) (2026-11-24)
 
 
