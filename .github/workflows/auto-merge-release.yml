@@ -5,9 +5,13 @@ name: Auto-merge release PR
 # regeneration. Edit .github/sdk-workflows/auto-merge-release.yml in
 # linq-team/linq-sdks instead.
 #
-# Merges the `stainless/release` -> `main` PR once CI is green, so a synapse
-# spec change reaches npm / PyPI / git tags without a manual merge. Scoped to
-# that one branch: human, Dependabot, and Devin PRs still require review.
+# Merges the two release PRs into main once their CI is green, so a synapse
+# spec change reaches npm / PyPI / git tags without a manual merge:
+#   - `stainless/release`: the regenerated SDK, opened by build-sdks.yml.
+#   - `release-please--branches--main[--components--<name>]`: the version bump,
+#     opened by release-please.yml. Merging it cuts the release.
+# Scoped to those branches: human, Dependabot, and Devin PRs still require
+# review. A PR whose CI fails is never merged, so neither release skips `ci`.
 #
 # workflow_run (rather than pull_request) for three reasons: it always executes
 # the copy of this file on the default branch, so a modified copy pushed to the
@@ -39,13 +43,14 @@ permissions:
 jobs:
   auto-merge:
     # workflow_run fires for every branch and every CI trigger. Only the push
-    # run matters: ci.yml gates its jobs on
-    # `github.event_name == 'push' || ...head.repo.fork`, so the pull_request
-    # run of a non-fork PR skips every job and concludes `skipped`. Without the
-    # event guard that skip would be read as a failure and trigger a pointless
-    # re-run.
+    # run is used, so each commit is handled once. A pull_request run can also
+    # conclude `skipped` (stlc's stock ci.yml gates jobs on
+    # `github.event_name == 'push' || ...head.repo.fork`), which would
+    # otherwise be read as a failure and trigger a pointless re-run.
     if: >-
-      github.event.workflow_run.head_branch == 'stainless/release' &&
+      (github.event.workflow_run.head_branch == 'stainless/release' ||
+       github.event.workflow_run.head_branch == 'release-please--branches--main' ||
+       startsWith(github.event.workflow_run.head_branch, 'release-please--branches--main--components--')) &&
       github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     # Main-only environment holding RELEASE_BOT_APP_ID / RELEASE_BOT_PRIVATE_KEY.
@@ -82,6 +87,8 @@ jobs:
           RUN_ID: ${{ github.event.workflow_run.id }}
           # The commit CI just tested. The merge is bound to it below.
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          # stainless/release or a release-please branch (job `if` above).
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
         run: |
           set -euo pipefail
 
@@ -102,18 +109,20 @@ jobs:
           fi
 
           # cancelled, skipped, timed_out, action_required — not a green build
-          # and not a flake to retry. Leave it alone.
+          # and not a flake to retry. Leave it alone. Nothing below runs unless
+          # CI succeeded, so neither merge path (including the --admin
+          # fallback) can bypass a failed `ci` check.
           if [ "$CONCLUSION" != success ]; then
             echo "CI concluded '${CONCLUSION}' — no action."
             exit 0
           fi
 
           # --head matches the branch NAME only, and these repos are public and
-          # allow forks: anyone can open a fork PR from a branch named
-          # stainless/release. Take only a same-repo PR whose head is the
+          # allow forks: anyone can open a fork PR from a branch named like
+          # ours. Take only a same-repo PR whose head is the
           # commit this CI run tested, so a fork PR is never picked.
           # jq --arg keeps the SHA out of the program text (gh's --jq has no --arg).
-          N=$(gh pr list --head stainless/release --base main --state open \
+          N=$(gh pr list --head "$HEAD_BRANCH" --base main --state open \
             --json number,isCrossRepository,headRefOid \
             | jq -r --arg sha "$HEAD_SHA" \
               '[.[] | select(.isCrossRepository == false and .headRefOid == $sha)][0].number // empty')
