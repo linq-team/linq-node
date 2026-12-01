@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.87.2](https://github.com/linq-team/linq-node/compare/v0.87.1...v0.87.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* add device identification to message edit events ([e12651e](https://github.com/linq-team/linq-node/commit/e12651eace74fdd295e9decee99167c6dcf15bd8))
+
 ## [0.87.1](https://github.com/linq-team/linq-node/compare/v0.87.0...v0.87.1) (2026-11-30)
 
 
