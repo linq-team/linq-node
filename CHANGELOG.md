@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.88.0](https://github.com/linq-team/linq-node/compare/v0.87.2...v0.88.0) (2026-12-02)
+
+
+### Features
+
+* clarify imessage media format conversions for inbound and outbound ([5e56dda](https://github.com/linq-team/linq-node/commit/5e56ddaff3d80b3ae3508217621b64bfbdadda51))
+
 ## [0.87.2](https://github.com/linq-team/linq-node/compare/v0.87.1...v0.87.2) (2026-12-01)
 
 
