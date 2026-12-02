@@ -74,6 +74,19 @@ import { path } from '../internal/utils/path';
  * - **Documents:** PDF, TXT, RTF, CSV, Office formats, ZIP
  * - **Contact & Calendar:** VCF, ICS
  *
+ * Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
+ *
+ * ## Receiving Images and Audio
+ *
+ * On iMessage lines, inbound HEIC, HEIF, TIFF and CAF media is converted before it reaches you, so you don't need to transcode it yourself:
+ *
+ * | Contact sent | You receive |
+ * |---|---|
+ * | HEIC, HEIF, TIFF | JPEG: `mime_type` is `image/jpeg` and `filename` ends in `.jpeg` |
+ * | CAF (voice memo) | M4A: `mime_type` is `audio/mp4` and `filename` ends in `.m4a` |
+ *
+ * `size_bytes` is the size of the converted file. Everything else arrives unchanged.
+ *
  * ## Audio: Attachment vs Voice Memo
  *
  * Audio files sent as media parts appear as **downloadable file attachments** in iMessage.
@@ -353,9 +366,12 @@ export class Attachments extends APIResource {
  * application/x-iwork-keynote-sffkey, application/epub+zip, application/zip,
  * application/x-gzip
  *
- * **Transcoded on delivery:**
+ * **Converted when received:** a Linq iMessage line converts these when it
+ * receives them. Files you send are delivered as-is. See
+ * [Receiving Images and Audio](/channel/imessage/api/resources/attachments#receiving-images-and-audio).
  *
- * - `audio/x-caf` — CAF files are transcoded to `audio/mp4` for delivery.
+ * - `audio/x-caf` — converted to `audio/mp4` (M4A).
+ * - `image/tiff` — converted to `image/jpeg`.
  *
  * **Deprecated (accepted but transcoded):**
  *
@@ -365,7 +381,6 @@ export class Attachments extends APIResource {
  *   will be delivered as audio/x-m4a.
  * - `audio/aiff` — Deprecated. Use `audio/x-aiff` instead. Files sent as
  *   audio/aiff will be delivered as audio/x-aiff.
- * - `image/tiff` — Accepted, but TIFF images are transcoded to JPEG for delivery.
  *
  * **Unsupported:** FLAC, OGG, and executable files are explicitly rejected.
  */
@@ -493,9 +508,12 @@ export interface AttachmentRetrieveResponse {
    * application/x-iwork-keynote-sffkey, application/epub+zip, application/zip,
    * application/x-gzip
    *
-   * **Transcoded on delivery:**
+   * **Converted when received:** a Linq iMessage line converts these when it
+   * receives them. Files you send are delivered as-is. See
+   * [Receiving Images and Audio](/channel/imessage/api/resources/attachments#receiving-images-and-audio).
    *
-   * - `audio/x-caf` — CAF files are transcoded to `audio/mp4` for delivery.
+   * - `audio/x-caf` — converted to `audio/mp4` (M4A).
+   * - `image/tiff` — converted to `image/jpeg`.
    *
    * **Deprecated (accepted but transcoded):**
    *
@@ -505,7 +523,6 @@ export interface AttachmentRetrieveResponse {
    *   will be delivered as audio/x-m4a.
    * - `audio/aiff` — Deprecated. Use `audio/x-aiff` instead. Files sent as
    *   audio/aiff will be delivered as audio/x-aiff.
-   * - `image/tiff` — Accepted, but TIFF images are transcoded to JPEG for delivery.
    *
    * **Unsupported:** FLAC, OGG, and executable files are explicitly rejected.
    */
@@ -564,9 +581,12 @@ export interface AttachmentCreateParams {
    * application/x-iwork-keynote-sffkey, application/epub+zip, application/zip,
    * application/x-gzip
    *
-   * **Transcoded on delivery:**
+   * **Converted when received:** a Linq iMessage line converts these when it
+   * receives them. Files you send are delivered as-is. See
+   * [Receiving Images and Audio](/channel/imessage/api/resources/attachments#receiving-images-and-audio).
    *
-   * - `audio/x-caf` — CAF files are transcoded to `audio/mp4` for delivery.
+   * - `audio/x-caf` — converted to `audio/mp4` (M4A).
+   * - `image/tiff` — converted to `image/jpeg`.
    *
    * **Deprecated (accepted but transcoded):**
    *
@@ -576,7 +596,6 @@ export interface AttachmentCreateParams {
    *   will be delivered as audio/x-m4a.
    * - `audio/aiff` — Deprecated. Use `audio/x-aiff` instead. Files sent as
    *   audio/aiff will be delivered as audio/x-aiff.
-   * - `image/tiff` — Accepted, but TIFF images are transcoded to JPEG for delivery.
    *
    * **Unsupported:** FLAC, OGG, and executable files are explicitly rejected.
    */

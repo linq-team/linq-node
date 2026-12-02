@@ -791,12 +791,16 @@ export interface SchemasMediaPartResponse {
   id: string;
 
   /**
-   * Original filename
+   * Filename of the attachment. On iMessage lines, an inbound HEIC, HEIF or TIFF
+   * image converted to JPEG ends in `.jpeg`, and a CAF voice memo converted to M4A
+   * ends in `.m4a`.
    */
   filename: string;
 
   /**
-   * MIME type of the file
+   * MIME type of the file as delivered. Inbound HEIC, HEIF and TIFF images are
+   * converted to `image/jpeg` on iMessage lines. See
+   * [Receiving Images and Audio](/channel/imessage/api/resources/attachments#receiving-images-and-audio).
    */
   mime_type: string;
 
