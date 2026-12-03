@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.88.1](https://github.com/linq-team/linq-node/compare/v0.88.0...v0.88.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* clarify ephemeral messages retention to fixed 24-hour window ([b3b47dd](https://github.com/linq-team/linq-node/commit/b3b47ddf816de80b4180b5a3f11bff2e9874cf24))
+
 ## [0.88.0](https://github.com/linq-team/linq-node/compare/v0.87.2...v0.88.0) (2026-12-02)
 
 
