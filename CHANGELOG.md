@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.88.2](https://github.com/linq-team/linq-node/compare/v0.88.1...v0.88.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* remove calls api endpoints ([7cce237](https://github.com/linq-team/linq-node/commit/7cce2375dbd8c358d24c294af8c6fdd543a7f67d))
+
 ## [0.88.1](https://github.com/linq-team/linq-node/compare/v0.88.0...v0.88.1) (2026-12-03)
 
 
