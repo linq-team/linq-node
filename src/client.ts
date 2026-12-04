@@ -1661,6 +1661,13 @@ export class LinqAPIV3 {
    * version built from the same copy; SMS and RCS recipients cannot receive
    * one at all (error codes 2018 and 4005).
    *
+   * ## Link cards expire
+   *
+   * A `link` card opens for **1 hour** after it is sent by default. After
+   * that, the recipient sees "This link is invalid or no longer available."
+   * The expiry can be extended for your account on request (up to 30 days);
+   * it applies to cards sent after the change.
+   *
    */
   experiences: API.Experiences = new API.Experiences(this);
   /**
