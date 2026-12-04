@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.88.3](https://github.com/linq-team/linq-node/compare/v0.88.2...v0.88.3) (2026-12-04)
+
+
+### Documentation
+
+* add link card expiry information ([034ee41](https://github.com/linq-team/linq-node/commit/034ee418deba656a0e1e9e0a68b83159d8b4e40b))
+
 ## [0.88.2](https://github.com/linq-team/linq-node/compare/v0.88.1...v0.88.2) (2026-12-04)
 
 
