@@ -1216,9 +1216,9 @@ export interface MessageFailedWebhookEvent {
    * [WebhookErrorCode](#/components/schemas/WebhookErrorCode) for the full error
    * code reference.
    *
-   * This event can follow `message.sent`. The message can still be delivered after
-   * this event fires, most often with code 4006 — a `message.delivered` webhook for
-   * the same message ID may follow.
+   * This event can follow `message.sent`. In rare cases the message can still be
+   * delivered after this event fires — a `message.delivered` webhook for the same
+   * message ID may follow.
    */
   data: MessageFailedWebhookEvent.Data;
 
@@ -1260,17 +1260,17 @@ export namespace MessageFailedWebhookEvent {
    * [WebhookErrorCode](#/components/schemas/WebhookErrorCode) for the full error
    * code reference.
    *
-   * This event can follow `message.sent`. The message can still be delivered after
-   * this event fires, most often with code 4006 — a `message.delivered` webhook for
-   * the same message ID may follow.
+   * This event can follow `message.sent`. In rare cases the message can still be
+   * delivered after this event fires — a `message.delivered` webhook for the same
+   * message ID may follow.
    */
   export interface Data {
     /**
      * Error codes in webhook failure events. The possible set varies by event:
-     * message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4006, 4007, or
-     * 4008; the group update failure events (chat.group_name_update_failed,
-     * chat.group_icon_update_failed) carry 3007 or 4001; chat.background_update_failed
-     * carries 1005, 2011, 4001, or 5002.
+     * message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4007, or 4008
+     * (4006 is deprecated and no longer sent); the group update failure events
+     * (chat.group_name_update_failed, chat.group_icon_update_failed) carry 3007 or
+     * 4001; chat.background_update_failed carries 1005, 2011, 4001, or 5002.
      */
     code: number;
 
@@ -2531,10 +2531,10 @@ export namespace PollFailedWebhookEvent {
     export interface Error {
       /**
        * Error codes in webhook failure events. The possible set varies by event:
-       * message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4006, 4007, or
-       * 4008; the group update failure events (chat.group_name_update_failed,
-       * chat.group_icon_update_failed) carry 3007 or 4001; chat.background_update_failed
-       * carries 1005, 2011, 4001, or 5002.
+       * message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4007, or 4008
+       * (4006 is deprecated and no longer sent); the group update failure events
+       * (chat.group_name_update_failed, chat.group_icon_update_failed) carry 3007 or
+       * 4001; chat.background_update_failed carries 1005, 2011, 4001, or 5002.
        */
       code: number;
 
@@ -3435,10 +3435,10 @@ export namespace ChatGroupNameUpdateFailedWebhookEvent {
 
     /**
      * Error codes in webhook failure events. The possible set varies by event:
-     * message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4006, 4007, or
-     * 4008; the group update failure events (chat.group_name_update_failed,
-     * chat.group_icon_update_failed) carry 3007 or 4001; chat.background_update_failed
-     * carries 1005, 2011, 4001, or 5002.
+     * message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4007, or 4008
+     * (4006 is deprecated and no longer sent); the group update failure events
+     * (chat.group_name_update_failed, chat.group_icon_update_failed) carry 3007 or
+     * 4001; chat.background_update_failed carries 1005, 2011, 4001, or 5002.
      */
     error_code: number;
 
@@ -3516,10 +3516,10 @@ export namespace ChatGroupIconUpdateFailedWebhookEvent {
 
     /**
      * Error codes in webhook failure events. The possible set varies by event:
-     * message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4006, 4007, or
-     * 4008; the group update failure events (chat.group_name_update_failed,
-     * chat.group_icon_update_failed) carry 3007 or 4001; chat.background_update_failed
-     * carries 1005, 2011, 4001, or 5002.
+     * message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4007, or 4008
+     * (4006 is deprecated and no longer sent); the group update failure events
+     * (chat.group_name_update_failed, chat.group_icon_update_failed) carry 3007 or
+     * 4001; chat.background_update_failed carries 1005, 2011, 4001, or 5002.
      */
     error_code: number;
 
@@ -3862,10 +3862,10 @@ export namespace ChatBackgroundUpdateFailedWebhookEvent {
 
     /**
      * Error codes in webhook failure events. The possible set varies by event:
-     * message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4006, 4007, or
-     * 4008; the group update failure events (chat.group_name_update_failed,
-     * chat.group_icon_update_failed) carry 3007 or 4001; chat.background_update_failed
-     * carries 1005, 2011, 4001, or 5002.
+     * message.failed and poll.failed can carry 3007, 4001, 4002, 4005, 4007, or 4008
+     * (4006 is deprecated and no longer sent); the group update failure events
+     * (chat.group_name_update_failed, chat.group_icon_update_failed) carry 3007 or
+     * 4001; chat.background_update_failed carries 1005, 2011, 4001, or 5002.
      */
     error_code: number;
 
