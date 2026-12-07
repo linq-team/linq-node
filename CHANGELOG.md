@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.88.4](https://github.com/linq-team/linq-node/compare/v0.88.3...v0.88.4) (2026-12-07)
+
+
+### Bug Fixes
+
+* clarify message failure behavior and deprecate error code 4006 ([752862f](https://github.com/linq-team/linq-node/commit/752862fbdc26683e27d80b6c76200dd5ec050fd9))
+
 ## [0.88.3](https://github.com/linq-team/linq-node/compare/v0.88.2...v0.88.3) (2026-12-04)
 
 
