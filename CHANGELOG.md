@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.89.1](https://github.com/linq-team/linq-node/compare/v0.89.0...v0.89.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* extend webhook retry window from 30 minutes to 1 hour ([e763887](https://github.com/linq-team/linq-node/commit/e763887dd73e016dddde7e1b39aa234d630eccd6))
+
 ## [0.89.0](https://github.com/linq-team/linq-node/compare/v0.88.4...v0.89.0) (2026-12-08)
 
 
