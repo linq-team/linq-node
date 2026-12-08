@@ -61,7 +61,7 @@ import { path } from '../../internal/utils/path';
  * |---|---|---|
  * | Retention | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created |
  * | After expiry | Message stays retrievable | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages` |
- * | Content on expiry | N/A | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
+ * | Content on expiry | N/A | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
  * | Attachments | Retained | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
  * | Cross-partner isolation | Enforced | Enforced |
  *
@@ -286,6 +286,14 @@ export interface SentMessage {
    * can downgrade an individual message.
    */
   service?: Shared.ServiceType | null;
+
+  /**
+   * Subject line of the message, shown in bold above the text. Null when the message
+   * has none. Only iMessage and MMS support a subject. RCS does not: a subject sent
+   * over RCS arrives merged into the text as its first line, and inbound RCS
+   * messages never have one.
+   */
+  subject?: string | null;
 }
 
 export namespace SentMessage {

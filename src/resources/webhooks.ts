@@ -153,6 +153,13 @@ export interface MessageEventV2 {
   sent_at?: string | null;
 
   /**
+   * Subject line of the message, shown in bold above the text. Null if none. Only
+   * iMessage and MMS support a subject. RCS does not: a subject sent over RCS
+   * arrives merged into the text as its first line.
+   */
+  subject?: string | null;
+
+  /**
    * True when this message was sent on a zero-day-retention line. `parts` is always
    * empty in that case — Linq never persists this message's content, so there is
    * nothing to include here, not even a count or type of what was sent.
@@ -489,6 +496,12 @@ export interface MessagePayload {
    * When the message was sent
    */
   sent_at?: string | null;
+
+  /**
+   * Subject line of the message (iMessage and MMS only; RCS does not support a
+   * subject). Null if none.
+   */
+  subject?: string | null;
 
   /**
    * When the message record was last updated

@@ -129,7 +129,8 @@ export class Chats extends APIResource {
    * cannot be a link. The request is rejected with `400` (error code `1005`) when:
    *
    * - The message contains a `link` part (explicit rich-preview link), or
-   * - Any `text` part contains a URL.
+   * - Any `text` part contains a URL, or
+   * - The `subject` contains a URL.
    *
    * This rule applies only to `POST /v3/chats`. Follow-up messages on an existing
    * chat (`POST /v3/chats/{chatId}/messages`) are not subject to this restriction.
@@ -689,6 +690,15 @@ export interface MessageContent {
    * Reply to another message to create a threaded conversation
    */
   reply_to?: ResourcesMessagesAPI.ReplyTo;
+
+  /**
+   * Optional subject line, shown in bold above the message text. Supported on
+   * iMessage and MMS only; SMS has no subject, so it is sent as MMS. **RCS does not
+   * support a subject**: on RCS it is merged into the text as its first line, not
+   * shown as a subject. Requires at least one `text` part; a subject with only media
+   * is rejected with `400`.
+   */
+  subject?: string;
 }
 
 export namespace MessageContent {

@@ -68,6 +68,7 @@ describe('resource messages', () => {
         ],
         preferred_service: 'iMessage',
         reply_to: { message_id: '550e8400-e29b-41d4-a716-446655440000', part_index: 0 },
+        subject: 'Your order has shipped',
       },
       to: ['+14155559876'],
       continuation_message: { text: "Hi, it's Acme Support reaching you from a new number." },
