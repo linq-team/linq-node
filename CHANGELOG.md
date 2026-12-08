@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.89.0](https://github.com/linq-team/linq-node/compare/v0.88.4...v0.89.0) (2026-12-08)
+
+
+### Features
+
+* add subject line support for messages ([a145264](https://github.com/linq-team/linq-node/commit/a145264b40da33a5f3798d1eec93f37b377a8e75))
+
 ## [0.88.4](https://github.com/linq-team/linq-node/compare/v0.88.3...v0.88.4) (2026-12-07)
 
 
