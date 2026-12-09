@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.90.0](https://github.com/linq-team/linq-node/compare/v0.89.1...v0.90.0) (2026-12-09)
+
+
+### Features
+
+* add rcs tapback emoji support details ([fce3405](https://github.com/linq-team/linq-node/commit/fce34053c46da4aeb6e32c2290750ae8ecbb0d86))
+
 ## [0.89.1](https://github.com/linq-team/linq-node/compare/v0.89.0...v0.89.1) (2026-12-08)
 
 
