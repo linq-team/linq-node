@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.90.1](https://github.com/linq-team/linq-node/compare/v0.90.0...v0.90.1) (2026-12-10)
+
+
+### Chores
+
+* update mcp server version to 0.90.0 ([77f4af7](https://github.com/linq-team/linq-node/commit/77f4af79a9d596ceddbe6fb7f8f9a318938bf641))
+
 ## [0.90.0](https://github.com/linq-team/linq-node/compare/v0.89.1...v0.90.0) (2026-12-09)
 
 
