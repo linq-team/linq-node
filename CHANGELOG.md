@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.90.2](https://github.com/linq-team/linq-node/compare/v0.90.1...v0.90.2) (2026-12-10)
+
+
+### Chores
+
+* update sdk docs and mcp server version ([be74a6b](https://github.com/linq-team/linq-node/commit/be74a6b692b397be22f103c2e58c9804350c19e7))
+
 ## [0.90.1](https://github.com/linq-team/linq-node/compare/v0.90.0...v0.90.1) (2026-12-10)
 
 
