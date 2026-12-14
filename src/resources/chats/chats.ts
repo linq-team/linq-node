@@ -660,6 +660,21 @@ export interface MessageContent {
    * - To send audio as an **iMessage voice memo bubble** (inline playback UI), use
    *   the dedicated `/v3/chats/{chatId}/voicememo` endpoint instead
    *
+   * **Several attachments over SMS/RCS:**
+   *
+   * - Each media part reaches the recipient as its own message, in order. Text
+   *   before the first media part goes with it; text after the last goes with the
+   *   last.
+   * - It stays one message to you: `message.sent`, `message.delivered` and
+   *   `message.read` each cover every part, and `message.delivered` means every part
+   *   arrived.
+   * - Each part goes out once the one before it arrives, so `message.delivered` can
+   *   come several seconds after `message.sent`, and a message you send to the chat
+   *   meanwhile can land between the parts.
+   * - A reaction or reply to one part returns `409` until that part has gone out.
+   *   Retry after `message.delivered` (in a group chat, a few seconds after
+   *   `message.sent`).
+   *
    * **Validation Rules:**
    *
    * - A `link` part must be the **only** part in the message. It cannot be combined
