@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.91.0](https://github.com/linq-team/linq-node/compare/v0.90.2...v0.91.0) (2026-12-14)
+
+
+### Features
+
+* clarify delivery receipts and multi-part media behavior for sms/rcs ([12dbd7e](https://github.com/linq-team/linq-node/commit/12dbd7e4b6253a6abb0f139e0a84b66e8e3bdd1b))
+
 ## [0.90.2](https://github.com/linq-team/linq-node/compare/v0.90.1...v0.90.2) (2026-12-10)
 
 
