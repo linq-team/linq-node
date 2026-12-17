@@ -188,7 +188,8 @@ export class Chats extends APIResource {
   }
 
   /**
-   * Update chat properties such as display name and group chat icon.
+   * Update chat properties such as display name and group chat icon. Send
+   * `group_chat_icon: ""` to remove the group chat icon.
    *
    * Listen for `chat.group_name_updated`, `chat.group_icon_updated`,
    * `chat.group_name_update_failed`, or `chat.group_icon_update_failed` webhook
@@ -1316,7 +1317,9 @@ export interface ChatUpdateParams {
   display_name?: string;
 
   /**
-   * URL of an image to set as the group chat icon (group chats only)
+   * URL of an image to set as the group chat icon (group chats only). Send an empty
+   * string (`""`) to remove the current icon. The removal is confirmed by a
+   * `chat.group_icon_updated` webhook with a null `new_value`.
    */
   group_chat_icon?: string;
 }
