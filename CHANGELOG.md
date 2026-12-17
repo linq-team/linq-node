@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.91.1](https://github.com/linq-team/linq-node/compare/v0.91.0...v0.91.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* clarify group chat icon removal in update chat endpoint ([5fba832](https://github.com/linq-team/linq-node/commit/5fba8322435c12308b073cb34ec7417343b98d0f))
+
 ## [0.91.0](https://github.com/linq-team/linq-node/compare/v0.90.2...v0.91.0) (2026-12-14)
 
 
