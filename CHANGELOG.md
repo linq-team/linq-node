@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.91.2](https://github.com/linq-team/linq-node/compare/v0.91.1...v0.91.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* clarify attachment deletion behavior and cdn caching ([d3b1af3](https://github.com/linq-team/linq-node/commit/d3b1af36202f1dc987ae5c09be09ec170f0663fa))
+
 ## [0.91.1](https://github.com/linq-team/linq-node/compare/v0.91.0...v0.91.1) (2026-12-17)
 
 
