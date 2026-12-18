@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.92.0](https://github.com/linq-team/linq-node/compare/v0.91.2...v0.92.0) (2026-12-18)
+
+
+### Features
+
+* clarify idempotency behavior for failed messages and media handling ([cfd76de](https://github.com/linq-team/linq-node/commit/cfd76de7a12b1740312b875ad085f23197d90897))
+
 ## [0.91.2](https://github.com/linq-team/linq-node/compare/v0.91.1...v0.91.2) (2026-12-17)
 
 
