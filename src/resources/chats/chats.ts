@@ -620,9 +620,9 @@ export interface MessageContent {
 
   /**
    * Optional idempotency key for this message. Use this to prevent duplicate sends
-   * of the same message. Reusing a key whose message was deleted — or was an
-   * ephemeral message that has since expired — returns 404; the message is never
-   * resent.
+   * of the same message. Reusing the key of a message that failed sends it again.
+   * Reusing a key whose message was deleted — or was an ephemeral message that has
+   * since expired — returns 404; the message is never resent.
    */
   idempotency_key?: string;
 
@@ -661,17 +661,22 @@ export interface MessageContent {
    * - To send audio as an **iMessage voice memo bubble** (inline playback UI), use
    *   the dedicated `/v3/chats/{chatId}/voicememo` endpoint instead
    *
-   * **Several attachments over SMS/RCS:**
+   * **Media over SMS/RCS:**
    *
-   * - Each media part reaches the recipient as its own message, in order. Text
-   *   before the first media part goes with it; text after the last goes with the
-   *   last.
+   * - A message with media and any other part reaches the recipient as one message
+   *   per part, in order. Text is its own message.
    * - It stays one message to you: `message.sent`, `message.delivered` and
    *   `message.read` each cover every part, and `message.delivered` means every part
    *   arrived.
    * - Each part goes out once the one before it arrives, so `message.delivered` can
-   *   come several seconds after `message.sent`, and a message you send to the chat
-   *   meanwhile can land between the parts.
+   *   come several seconds after `message.sent`.
+   * - A message you send to the chat right after one with media waits until the
+   *   media arrives, for up to 15 seconds. After several large photos it can still
+   *   land between them.
+   * - If a part fails, `message.failed` can come after `message.sent`, and the parts
+   *   before it may already have arrived. Retry with the same idempotency key to
+   *   send only the rest; a new key sends every part again.
+   * - A failed message whose parts arrive later can still get `message.delivered`.
    * - A reaction or reply to one part returns `409` until that part has gone out.
    *   Retry after `message.delivered` (in a group chat, a few seconds after
    *   `message.sent`).

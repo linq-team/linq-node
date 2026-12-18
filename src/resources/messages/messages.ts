@@ -907,8 +907,8 @@ export interface MessageCreateParams {
 
   /**
    * Header param: Optional idempotency key for the send. Reuse the same key to
-   * safely retry without sending twice. May also be supplied as
-   * `message.idempotency_key`.
+   * safely retry without sending twice. If the message failed, the same key sends it
+   * again. May also be supplied as `message.idempotency_key`.
    */
   'Idempotency-Key'?: string;
 }
