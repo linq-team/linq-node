@@ -29,9 +29,8 @@ export class ContactCard extends APIResource {
    * existing card is never overwritten by accident. Use `PATCH /v3/contact_card` to
    * change it.
    *
-   * Contact cards are an iMessage-only feature. On a non-iMessage (SMS/RCS) line the
-   * response is `403` (`2011`) — the card is not supported there and no retry will
-   * help.
+   * On an RCS line the card is saved and active right away, with no device step.
+   * Sharing it sends it to the chat as a `.vcf` contact attachment.
    *
    * Rate limited per phone number: `POST` and `PATCH` share a budget of 3 calls
    * every 10 minutes. Further calls return `429`, with `Retry-After` carrying the
@@ -82,9 +81,8 @@ export class ContactCard extends APIResource {
    * The update did not reach the line, so the card is left not active — wait before
    * retrying, because repeated attempts extend the rate limit.
    *
-   * Contact cards are an iMessage-only feature. On a non-iMessage (SMS/RCS) line the
-   * response is `403` (`2011`) — the card is not supported there and no retry will
-   * help.
+   * On an RCS line the card is saved and active right away, with no device step.
+   * Sharing it sends it to the chat as a `.vcf` contact attachment.
    *
    * Rate limited per phone number: `POST` and `PATCH` share a budget of 3 calls
    * every 10 minutes. Further calls return `429`, with `Retry-After` carrying the
