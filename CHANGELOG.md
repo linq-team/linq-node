@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.93.0](https://github.com/linq-team/linq-node/compare/v0.92.0...v0.93.0) (2026-12-21)
+
+
+### Features
+
+* add rcs support to contact card sharing and management ([fda8ce3](https://github.com/linq-team/linq-node/commit/fda8ce3a5fd2ca780b0c0d2cdab2d4e0c1e406ed))
+
 ## [0.92.0](https://github.com/linq-team/linq-node/compare/v0.91.2...v0.92.0) (2026-12-18)
 
 
