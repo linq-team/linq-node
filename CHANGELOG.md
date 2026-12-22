@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.94.0](https://github.com/linq-team/linq-node/compare/v0.93.0...v0.94.0) (2026-12-22)
+
+
+### Features
+
+* improve routing header documentation for webhook delivery affinity ([b1f8b4a](https://github.com/linq-team/linq-node/commit/b1f8b4a4dbe45cd382b015fdc1893c5301a311c8))
+
 ## [0.93.0](https://github.com/linq-team/linq-node/compare/v0.92.0...v0.93.0) (2026-12-21)
 
 
