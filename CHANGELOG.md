@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.94.2](https://github.com/linq-team/linq-node/compare/v0.94.1...v0.94.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* remove unsupported mime types from file attachment docs ([79e2caf](https://github.com/linq-team/linq-node/commit/79e2caf795ec1e674bb8485b9445954f4f73275c))
+
 ## [0.94.1](https://github.com/linq-team/linq-node/compare/v0.94.0...v0.94.1) (2026-12-28)
 
 
