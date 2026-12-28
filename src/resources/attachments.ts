@@ -350,7 +350,7 @@ export class Attachments extends APIResource {
  * Supported MIME types for file attachments and media URLs.
  *
  * **Images:** image/jpeg, image/png, image/gif, image/heic, image/heif,
- * image/tiff, image/bmp, image/svg+xml, image/webp, image/x-icon
+ * image/tiff, image/bmp, image/webp, image/x-icon
  *
  * **Videos:** video/mp4, video/quicktime, video/mpeg, video/mpeg2,
  * video/x-msvideo, video/3gpp
@@ -361,8 +361,7 @@ export class Attachments extends APIResource {
  * **Wallet passes:** application/vnd.apple.pkpass
  *
  * **Documents:** application/pdf, text/plain, text/markdown, text/vcard, text/rtf,
- * text/csv, text/html, text/calendar, text/xml, application/json,
- * application/msword,
+ * text/csv, text/calendar, application/json, application/msword,
  * application/vnd.openxmlformats-officedocument.wordprocessingml.document,
  * application/vnd.ms-excel,
  * application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
@@ -398,7 +397,6 @@ export type SupportedContentType =
   | 'image/heif'
   | 'image/tiff'
   | 'image/bmp'
-  | 'image/svg+xml'
   | 'image/webp'
   | 'image/x-icon'
   | 'video/mp4'
@@ -426,7 +424,6 @@ export type SupportedContentType =
   | 'text/vcard'
   | 'text/rtf'
   | 'text/csv'
-  | 'text/html'
   | 'text/calendar'
   | 'application/msword'
   | 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
@@ -438,7 +435,6 @@ export type SupportedContentType =
   | 'application/x-iwork-numbers-sffnumbers'
   | 'application/x-iwork-keynote-sffkey'
   | 'application/epub+zip'
-  | 'text/xml'
   | 'application/json'
   | 'application/zip'
   | 'application/x-gzip';
@@ -492,7 +488,7 @@ export interface AttachmentRetrieveResponse {
    * Supported MIME types for file attachments and media URLs.
    *
    * **Images:** image/jpeg, image/png, image/gif, image/heic, image/heif,
-   * image/tiff, image/bmp, image/svg+xml, image/webp, image/x-icon
+   * image/tiff, image/bmp, image/webp, image/x-icon
    *
    * **Videos:** video/mp4, video/quicktime, video/mpeg, video/mpeg2,
    * video/x-msvideo, video/3gpp
@@ -503,8 +499,7 @@ export interface AttachmentRetrieveResponse {
    * **Wallet passes:** application/vnd.apple.pkpass
    *
    * **Documents:** application/pdf, text/plain, text/markdown, text/vcard, text/rtf,
-   * text/csv, text/html, text/calendar, text/xml, application/json,
-   * application/msword,
+   * text/csv, text/calendar, application/json, application/msword,
    * application/vnd.openxmlformats-officedocument.wordprocessingml.document,
    * application/vnd.ms-excel,
    * application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
@@ -565,7 +560,7 @@ export interface AttachmentCreateParams {
    * Supported MIME types for file attachments and media URLs.
    *
    * **Images:** image/jpeg, image/png, image/gif, image/heic, image/heif,
-   * image/tiff, image/bmp, image/svg+xml, image/webp, image/x-icon
+   * image/tiff, image/bmp, image/webp, image/x-icon
    *
    * **Videos:** video/mp4, video/quicktime, video/mpeg, video/mpeg2,
    * video/x-msvideo, video/3gpp
@@ -576,8 +571,7 @@ export interface AttachmentCreateParams {
    * **Wallet passes:** application/vnd.apple.pkpass
    *
    * **Documents:** application/pdf, text/plain, text/markdown, text/vcard, text/rtf,
-   * text/csv, text/html, text/calendar, text/xml, application/json,
-   * application/msword,
+   * text/csv, text/calendar, application/json, application/msword,
    * application/vnd.openxmlformats-officedocument.wordprocessingml.document,
    * application/vnd.ms-excel,
    * application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
