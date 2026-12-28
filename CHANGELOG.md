@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.94.1](https://github.com/linq-team/linq-node/compare/v0.94.0...v0.94.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* clarify messaging guidance for flagged delivery line status ([ba30f6a](https://github.com/linq-team/linq-node/commit/ba30f6adcd50e487448810f0c2c2019aca9d34ff))
+
 ## [0.94.0](https://github.com/linq-team/linq-node/compare/v0.93.0...v0.94.0) (2026-12-22)
 
 
