@@ -96,7 +96,6 @@ export class Polls extends APIResource {
    *   {
    *     poll: {
    *       options: [{ text: 'Tacos' }, { text: 'Sushi' }],
-   *       idempotency_key: 'poll-abc123',
    *     },
    *   },
    * );
@@ -192,8 +191,10 @@ export namespace PollCreateParams {
     options: Array<Poll.Option>;
 
     /**
-     * Optional key to deduplicate the poll creation. A repeat with the same key
-     * returns the first poll and does not send it again.
+     * Supported for backward compatibility. Use the `Idempotency-Key` header in new
+     * code. If both are set, this key is used.
+     *
+     * A repeat with the same key returns the first poll and does not send it again.
      */
     idempotency_key?: string;
   }
