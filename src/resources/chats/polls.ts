@@ -192,7 +192,8 @@ export namespace PollCreateParams {
     options: Array<Poll.Option>;
 
     /**
-     * Optional key to deduplicate the poll creation.
+     * Optional key to deduplicate the poll creation. A repeat with the same key
+     * returns the first poll and does not send it again.
      */
     idempotency_key?: string;
   }
