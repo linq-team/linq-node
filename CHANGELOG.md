@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.96.3](https://github.com/linq-team/linq-node/compare/v0.96.2...v0.96.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* clarify imessage capability check behavior and error handling ([d843696](https://github.com/linq-team/linq-node/commit/d84369651fd5fb9c8519eb0fe36dbc813b79e3ba))
+
 ## [0.96.2](https://github.com/linq-team/linq-node/compare/v0.96.1...v0.96.2) (2026-12-29)
 
 
