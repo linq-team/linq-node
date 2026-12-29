@@ -2,7 +2,6 @@
 
 import { APIResource } from '../core/resource';
 import { APIPromise } from '../core/api-promise';
-import { buildHeaders } from '../internal/headers';
 import { RequestOptions } from '../internal/request-options';
 import { path } from '../internal/utils/path';
 
@@ -221,16 +220,8 @@ export class PaymentRequests extends APIResource {
    * });
    * ```
    */
-  create(params: PaymentRequestCreateParams, options?: RequestOptions): APIPromise<PaymentRequest> {
-    const { 'Idempotency-Key': idempotencyKey, ...body } = params;
-    return this._client.post('/v3/payment_requests', {
-      body,
-      ...options,
-      headers: buildHeaders([
-        { ...(idempotencyKey != null ? { 'Idempotency-Key': idempotencyKey } : undefined) },
-        options?.headers,
-      ]),
-    });
+  create(body: PaymentRequestCreateParams, options?: RequestOptions): APIPromise<PaymentRequest> {
+    return this._client.post('/v3/payment_requests', { body, ...options });
   }
 
   /**
@@ -460,48 +451,48 @@ export interface PaymentRequestListResponse {
 
 export interface PaymentRequestCreateParams {
   /**
-   * Body param: Amount to charge, in the currency's minor units (e.g. cents). Must
-   * be at least the payment provider's minimum (50 for `usd`). Required in `payment`
-   * mode; must be omitted in `subscription` mode (the amount comes from the price).
+   * Amount to charge, in the currency's minor units (e.g. cents). Must be at least
+   * the payment provider's minimum (50 for `usd`). Required in `payment` mode; must
+   * be omitted in `subscription` mode (the amount comes from the price).
    */
   amount?: number;
 
   /**
-   * Body param: Three-letter ISO 4217 currency code. Only `usd` is currently
-   * supported. Required in `payment` mode; must be omitted in `subscription` mode
-   * (the currency comes from the price).
+   * Three-letter ISO 4217 currency code. Only `usd` is currently supported. Required
+   * in `payment` mode; must be omitted in `subscription` mode (the currency comes
+   * from the price).
    */
   currency?: string;
 
   /**
-   * Body param: Optional id of an **existing Customer** on your connected Stripe
-   * account (`cus_...`) to attach this request to, instead of a new Customer being
-   * created. In `payment` mode the charge lands on that customer's payment history;
-   * in `subscription` mode the subscription is created on them. The customer must
-   * exist (and not be deleted) on your connected account.
+   * Optional id of an **existing Customer** on your connected Stripe account
+   * (`cus_...`) to attach this request to, instead of a new Customer being created.
+   * In `payment` mode the charge lands on that customer's payment history; in
+   * `subscription` mode the subscription is created on them. The customer must exist
+   * (and not be deleted) on your connected account.
    */
   customer_id?: string;
 
   /**
-   * Body param: Optional description shown to the recipient at checkout.
+   * Optional description shown to the recipient at checkout.
    */
   description?: string;
 
   /**
-   * Body param: Subscription mode only. The coupon or promotion code to apply to
-   * this subscription payment. Currently, only accept one coupon or one promo code.
+   * Subscription mode only. The coupon or promotion code to apply to this
+   * subscription payment. Currently, only accept one coupon or one promo code.
    */
   discount?: PaymentRequestCreateParams.Discount;
 
   /**
-   * Body param: Required for `rail: natural`. The line the request is sent from, in
-   * E.164 format. Must be a phone number your organization owns.
+   * Required for `rail: natural`. The line the request is sent from, in E.164
+   * format. Must be a phone number your organization owns.
    */
   from?: string;
 
   /**
-   * Body param: Optional key/value metadata (up to 49 keys) echoed back on retrieval
-   * and on `payment.*` webhooks, and stamped on the Stripe objects we create on your
+   * Optional key/value metadata (up to 49 keys) echoed back on retrieval and on
+   * `payment.*` webhooks, and stamped on the Stripe objects we create on your
    * connected account (the PaymentIntent, and in subscription mode the Subscription
    * and any Customer created for you — a customer you pass via `customer_id` is
    * never modified) — use it to correlate a request with your own records (e.g. a
@@ -510,60 +501,52 @@ export interface PaymentRequestCreateParams {
   metadata?: { [key: string]: string };
 
   /**
-   * Body param: `payment` (default) collects a one-time charge for `amount` +
-   * `currency`. `subscription` starts an auto-renewing subscription from a recurring
-   * `price_id` on your connected Stripe account: the recipient pays the first
-   * invoice at checkout and Stripe renews it automatically from then on.
+   * `payment` (default) collects a one-time charge for `amount` + `currency`.
+   * `subscription` starts an auto-renewing subscription from a recurring `price_id`
+   * on your connected Stripe account: the recipient pays the first invoice at
+   * checkout and Stripe renews it automatically from then on.
    */
   mode?: 'payment' | 'subscription';
 
   /**
-   * Body param: Required for `rail: natural`. The payer to bill, in E.164 format.
+   * Required for `rail: natural`. The payer to bill, in E.164 format.
    */
   payer_handle?: string;
 
   /**
-   * Body param: Subscription mode only (required there): id of an **active recurring
-   * Price** on your connected Stripe account (`price_...`). If you sell through
-   * Stripe Payment Links today, pass the same price the link was built from to get
-   * the native iMessage checkout for it.
+   * Subscription mode only (required there): id of an **active recurring Price** on
+   * your connected Stripe account (`price_...`). If you sell through Stripe Payment
+   * Links today, pass the same price the link was built from to get the native
+   * iMessage checkout for it.
    */
   price_id?: string;
 
   /**
-   * Body param: Subscription mode only — units of the price to subscribe to.
+   * Subscription mode only — units of the price to subscribe to.
    */
   quantity?: number;
 
   /**
-   * Body param: Payment rail. `stripe` (default) is the direct-charge flow that
-   * settles to your connected Stripe account. `natural` collects through the Natural
-   * custodial wallet; it requires `from` + `payer_handle` and that your organization
-   * has completed Natural merchant onboarding.
+   * Payment rail. `stripe` (default) is the direct-charge flow that settles to your
+   * connected Stripe account. `natural` collects through the Natural custodial
+   * wallet; it requires `from` + `payer_handle` and that your organization has
+   * completed Natural merchant onboarding.
    */
   rail?: 'stripe' | 'natural';
 
   /**
-   * Body param: Subscription mode only — end the free trial at a fixed timestamp
-   * (must be in the future) instead of a day count. Mutually exclusive with
-   * `trial_period_days`.
+   * Subscription mode only — end the free trial at a fixed timestamp (must be in the
+   * future) instead of a day count. Mutually exclusive with `trial_period_days`.
    */
   trial_end?: string;
 
   /**
-   * Body param: Subscription mode only — start with a free trial of this many days.
-   * The recipient's card is still collected at checkout (Apple Pay or card), saved
-   * to the subscription, and first charged when the trial ends. Mutually exclusive
-   * with `trial_end`.
+   * Subscription mode only — start with a free trial of this many days. The
+   * recipient's card is still collected at checkout (Apple Pay or card), saved to
+   * the subscription, and first charged when the trial ends. Mutually exclusive with
+   * `trial_end`.
    */
   trial_period_days?: number;
-
-  /**
-   * Header param: Optional idempotency key (max 200 characters). Reuse the same key
-   * to safely retry without creating a second payment request. Reusing a key with
-   * different request parameters returns 409.
-   */
-  'Idempotency-Key'?: string;
 }
 
 export namespace PaymentRequestCreateParams {

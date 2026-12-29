@@ -75,7 +75,6 @@ describe('resource messages', () => {
       exclude_from: ['+12052535597'],
       force_notify: false,
       override_optout: false,
-      'Idempotency-Key': 'send-abc123xyz',
     });
   });
 
