@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.96.2](https://github.com/linq-team/linq-node/compare/v0.96.1...v0.96.2) (2026-12-29)
+
+
+### Documentation
+
+* clarify idempotency-key header usage and deprecate body parameter ([b338808](https://github.com/linq-team/linq-node/commit/b3388084e2791e829876a87fd55ee8be8941f815))
+
 ## [0.96.1](https://github.com/linq-team/linq-node/compare/v0.96.0...v0.96.1) (2026-12-29)
 
 
