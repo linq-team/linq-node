@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.96.0](https://github.com/linq-team/linq-node/compare/v0.95.0...v0.96.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* send one idempotency key per call; set it in request options
+
+### Features
+
+* send one idempotency key per call; set it in request options ([08aae16](https://github.com/linq-team/linq-node/commit/08aae162e0ea5209aeb19bc7d9e518e1c2828281))
+
 ## [0.95.0](https://github.com/linq-team/linq-node/compare/v0.94.2...v0.95.0) (2026-12-29)
 
 
