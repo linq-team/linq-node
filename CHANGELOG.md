@@ -5,7 +5,7 @@
 
 ### Documentation
 
-* clarify idempotency-key header usage and deprecate body parameter ([b338808](https://github.com/linq-team/linq-node/commit/b3388084e2791e829876a87fd55ee8be8941f815))
+* clarify idempotency-key header usage; the body parameter is still supported for backward compatibility ([b338808](https://github.com/linq-team/linq-node/commit/b3388084e2791e829876a87fd55ee8be8941f815))
 
 ## [0.96.1](https://github.com/linq-team/linq-node/compare/v0.96.0...v0.96.1) (2026-12-29)
 
