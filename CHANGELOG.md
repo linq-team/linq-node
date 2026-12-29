@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.95.0](https://github.com/linq-team/linq-node/compare/v0.94.2...v0.95.0) (2026-12-29)
+
+
+### Features
+
+* add idempotency key support to send endpoints ([3fcf2a3](https://github.com/linq-team/linq-node/commit/3fcf2a3ed6e68529fc15df100c307ca99f97b87b))
+
 ## [0.94.2](https://github.com/linq-team/linq-node/compare/v0.94.1...v0.94.2) (2026-12-28)
 
 
