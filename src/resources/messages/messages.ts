@@ -161,16 +161,8 @@ export class Messages extends APIResource {
    * });
    * ```
    */
-  create(params: MessageCreateParams, options?: RequestOptions): APIPromise<MessageCreateResponse> {
-    const { 'Idempotency-Key': idempotencyKey, ...body } = params;
-    return this._client.post('/v3/messages', {
-      body,
-      ...options,
-      headers: buildHeaders([
-        { ...(idempotencyKey != null ? { 'Idempotency-Key': idempotencyKey } : undefined) },
-        options?.headers,
-      ]),
-    });
+  create(body: MessageCreateParams, options?: RequestOptions): APIPromise<MessageCreateResponse> {
+    return this._client.post('/v3/messages', { body, ...options });
   }
 
   /**
@@ -841,9 +833,9 @@ export interface MessageUpdateStickerPlacementResponse {
 
 export interface MessageCreateParams {
   /**
-   * Body param: Message content container. Groups all message-related fields
-   * together, separating the "what" (message content) from the "where" (routing
-   * fields like from/to).
+   * Message content container. Groups all message-related fields together,
+   * separating the "what" (message content) from the "where" (routing fields like
+   * from/to).
    *
    * A message carries EITHER `parts` — text and attachments, which compose into one
    * bubble — or a single `experience` invocation, which renders an experience inside
@@ -854,27 +846,26 @@ export interface MessageCreateParams {
   message: ChatsAPI.MessageContent;
 
   /**
-   * Body param: Recipient handles (E.164 phone numbers or email addresses). One
-   * handle is a direct chat; multiple handles a group chat. Order-independent — the
-   * set identifies the chat.
+   * Recipient handles (E.164 phone numbers or email addresses). One handle is a
+   * direct chat; multiple handles a group chat. Order-independent — the set
+   * identifies the chat.
    */
   to: Array<string>;
 
   /**
-   * Body param: Text-only fallback that **replaces** `message` ONLY on the failover
-   * branch — when a chat with these recipients already existed but its line was
-   * flagged, so a new chat is created on a fresh line. On that branch this text is
-   * sent as the single message instead of `message` (the recipient is on a new
-   * number, so you typically want a fresh-number-appropriate opener rather than the
-   * original content). Ignored otherwise (a healthy reuse, or genuine first
-   * contact). Carries no parts, media, or effects — exactly one message is ever
-   * sent.
+   * Text-only fallback that **replaces** `message` ONLY on the failover branch —
+   * when a chat with these recipients already existed but its line was flagged, so a
+   * new chat is created on a fresh line. On that branch this text is sent as the
+   * single message instead of `message` (the recipient is on a new number, so you
+   * typically want a fresh-number-appropriate opener rather than the original
+   * content). Ignored otherwise (a healthy reuse, or genuine first contact). Carries
+   * no parts, media, or effects — exactly one message is ever sent.
    */
   continuation_message?: MessageCreateParams.ContinuationMessage;
 
   /**
-   * Body param: Lines (E.164) not to pick for this send. Applies for this request
-   * only — nothing is remembered between calls.
+   * Lines (E.164) not to pick for this send. Applies for this request only — nothing
+   * is remembered between calls.
    *
    * **Exclusion only affects picking a line for a new chat.** If `to` already has a
    * chat, that chat is reused on its own line, and a chat on a non-excluded line is
@@ -890,27 +881,20 @@ export interface MessageCreateParams {
   exclude_from?: Array<string>;
 
   /**
-   * Body param: iMessage only. If the recipient has Do Not Disturb or another Focus
-   * on and the message is delivered silently, alert them anyway (iMessage's "Notify
-   * Anyway"). Best effort: ignored for SMS and RCS, and a no-op when the recipient
-   * was already notified.
+   * iMessage only. If the recipient has Do Not Disturb or another Focus on and the
+   * message is delivered silently, alert them anyway (iMessage's "Notify Anyway").
+   * Best effort: ignored for SMS and RCS, and a no-op when the recipient was already
+   * notified.
    */
   force_notify?: boolean;
 
   /**
-   * Body param: Send even though the recipient asked you to stop (`403`, error code
-   * `2024`). Applies to this request only: the opt-out stays in place, so the next
-   * send without this flag is rejected again. Every override is recorded against
-   * your API key.
+   * Send even though the recipient asked you to stop (`403`, error code `2024`).
+   * Applies to this request only: the opt-out stays in place, so the next send
+   * without this flag is rejected again. Every override is recorded against your API
+   * key.
    */
   override_optout?: boolean;
-
-  /**
-   * Header param: Optional idempotency key for the send. Reuse the same key to
-   * safely retry without sending twice. If the message failed, the same key sends it
-   * again. May also be supplied as `message.idempotency_key`.
-   */
-  'Idempotency-Key'?: string;
 }
 
 export namespace MessageCreateParams {
