@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.96.1](https://github.com/linq-team/linq-node/compare/v0.96.0...v0.96.1) (2026-12-29)
+
+
+### Documentation
+
+* add section about handling missing attachments in received messages ([5233d1b](https://github.com/linq-team/linq-node/commit/5233d1b4e7611006b1c2275c86ef9fa61a45dcab))
+
 ## [0.96.0](https://github.com/linq-team/linq-node/compare/v0.95.0...v0.96.0) (2026-12-29)
 
 
