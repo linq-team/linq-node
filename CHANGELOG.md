@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.97.0](https://github.com/linq-team/linq-node/compare/v0.96.3...v0.97.0) (2026-12-30)
+
+
+### Features
+
+* add chat details to message failed webhook events ([fb6b77c](https://github.com/linq-team/linq-node/commit/fb6b77cce8281e12ce5a23432dd8d0cb010c384f))
+
 ## [0.96.3](https://github.com/linq-team/linq-node/compare/v0.96.2...v0.96.3) (2026-12-29)
 
 
