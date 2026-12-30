@@ -18,8 +18,8 @@ For example:
 async function run(client) {
   const chat = await client.chats.create({
     from: '+12052535597',
-    message: { parts: [{ type: 'text', value: 'Hello! How can I help you today?' }] },
-    to: ['+12052532136'],
+    message: { parts: [{ type: 'text', value: 'Hello from Linq!' }] },
+    to: ['+14155559876'],
   });
 
   console.log(chat.chat);
