@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.97.1](https://github.com/linq-team/linq-node/compare/v0.97.0...v0.97.1) (2026-12-30)
+
+
+### Documentation
+
+* clarify message.read webhook behavior for imessage read receipts ([b710b93](https://github.com/linq-team/linq-node/commit/b710b934c846ddb7c97aaf587112ba7aba88015b))
+
 ## [0.97.0](https://github.com/linq-team/linq-node/compare/v0.96.3...v0.97.0) (2026-12-30)
 
 
