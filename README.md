@@ -37,8 +37,8 @@ const client = new LinqAPIV3({
 
 const chat = await client.chats.create({
   from: '+12052535597',
-  message: {},
-  to: ['+12052532136'],
+  message: { parts: [{ type: 'text', value: 'Hello from Linq!' }] },
+  to: ['+14155559876'],
 });
 
 console.log(chat.chat);
@@ -58,8 +58,8 @@ const client = new LinqAPIV3({
 
 const params: LinqAPIV3.ChatCreateParams = {
   from: '+12052535597',
-  message: {},
-  to: ['+12052532136'],
+  message: { parts: [{ type: 'text', value: 'Hello from Linq!' }] },
+  to: ['+14155559876'],
 };
 const chat: LinqAPIV3.ChatCreateResponse = await client.chats.create(params);
 ```
@@ -77,8 +77,8 @@ a subclass of `APIError` will be thrown:
 const chat = await client.chats
   .create({
     from: '+12052535597',
-    message: {},
-    to: ['+12052532136'],
+    message: { parts: [{ type: 'text', value: 'Hello from Linq!' }] },
+    to: ['+14155559876'],
   })
   .catch(async (err) => {
     if (err instanceof LinqAPIV3.APIError) {
@@ -122,8 +122,8 @@ const client = new LinqAPIV3({
 // Or, configure per-request:
 await client.chats.create({
   from: '+12052535597',
-  message: {},
-  to: ['+12052532136'],
+  message: { parts: [{ type: 'text', value: 'Hello from Linq!' }] },
+  to: ['+14155559876'],
 }, {
   maxRetries: 5,
 });
@@ -143,8 +143,8 @@ const client = new LinqAPIV3({
 // Override per-request:
 await client.chats.create({
   from: '+12052535597',
-  message: {},
-  to: ['+12052532136'],
+  message: { parts: [{ type: 'text', value: 'Hello from Linq!' }] },
+  to: ['+14155559876'],
 }, {
   timeout: 5 * 1000,
 });
@@ -202,8 +202,8 @@ const client = new LinqAPIV3();
 const response = await client.chats
   .create({
     from: '+12052535597',
-    message: {},
-    to: ['+12052532136'],
+    message: { parts: [{ type: 'text', value: 'Hello from Linq!' }] },
+    to: ['+14155559876'],
   })
   .asResponse();
 console.log(response.headers.get('X-My-Header'));
@@ -212,8 +212,8 @@ console.log(response.statusText); // access the underlying Response object
 const { data: chat, response: raw } = await client.chats
   .create({
     from: '+12052535597',
-    message: {},
-    to: ['+12052532136'],
+    message: { parts: [{ type: 'text', value: 'Hello from Linq!' }] },
+    to: ['+14155559876'],
   })
   .withResponse();
 console.log(raw.headers.get('X-My-Header'));
