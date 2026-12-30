@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.97.2](https://github.com/linq-team/linq-node/compare/v0.97.1...v0.97.2) (2026-12-30)
+
+
+### Chores
+
+* update example request parameters in readme ([4be84a6](https://github.com/linq-team/linq-node/commit/4be84a60146b05d851f4ba2edd35d67bfb98d37d))
+
 ## [0.97.1](https://github.com/linq-team/linq-node/compare/v0.97.0...v0.97.1) (2026-12-30)
 
 
