@@ -130,6 +130,24 @@ export class Messages extends APIResource {
    * so if the only chat these recipients have is on an excluded line, that chat is
    * still used. `from` tells you the line that was actually used.
    *
+   * ## Choosing an iMessage or RCS line
+   *
+   * By default, an existing chat on any of your lines, `iMessage` or `RCS`, is
+   * reused before a new chat is opened. A new chat is opened only from your
+   * `iMessage` lines. If none of them can take the send, it returns `409`; it does
+   * not switch to an `RCS` line. If you have no `iMessage` lines, the new chat is
+   * opened from an `RCS` line.
+   *
+   * Set `line_type` to send only from lines with that message service, `iMessage` or
+   * `RCS`. An existing chat on one of those lines is still reused first. A chat on a
+   * line with the other message service is not, so the recipients may get a new chat
+   * from a different number (`from_selection.reason = new_best_number`). If no line
+   * with that message service is available, the send returns `409`; it never
+   * switches to the other message service's lines.
+   *
+   * `line_type` chooses the line, not how the message is delivered. An iMessage line
+   * can still send RCS or SMS to a recipient without iMessage.
+   *
    * ## Differences from POST /v3/chats
    *
    * - The first message **may contain a link** (including for a newly created chat).
@@ -887,6 +905,15 @@ export interface MessageCreateParams {
    * notified.
    */
   force_notify?: boolean;
+
+  /**
+   * The kind of line: `iMessage` for an iMessage-capable line, `RCS` for an RCS-only
+   * line, which sends RCS and SMS but never iMessage. Same values as the `type`
+   * parameter on `GET /v3/available_number`. A property of the line itself, so
+   * unlike `service` it does not change with the conversation: an iMessage-capable
+   * line can still carry an RCS or SMS conversation.
+   */
+  line_type?: 'iMessage' | 'RCS';
 
   /**
    * Send even though the recipient asked you to stop (`403`, error code `2024`).

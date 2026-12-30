@@ -74,6 +74,7 @@ describe('resource messages', () => {
       continuation_message: { text: "Hi, it's Acme Support reaching you from a new number." },
       exclude_from: ['+12052535597'],
       force_notify: false,
+      line_type: 'iMessage',
       override_optout: false,
     });
   });
