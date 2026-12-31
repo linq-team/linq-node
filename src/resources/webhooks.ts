@@ -7210,7 +7210,7 @@ export namespace ZeroDayRetentionUpdatedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -7642,7 +7642,7 @@ export namespace PhoneNumberForwardingUpdatedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -8074,7 +8074,7 @@ export namespace EnvironmentLineMovedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -8506,7 +8506,7 @@ export namespace ContactCardCreatedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -8938,7 +8938,7 @@ export namespace ContactCardUpdatedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -9370,7 +9370,7 @@ export namespace ContactCardDeletedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -9802,7 +9802,7 @@ export namespace APITokenCreatedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -10234,7 +10234,7 @@ export namespace APITokenRenamedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -10666,7 +10666,7 @@ export namespace APITokenExpiryScheduledWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -11098,7 +11098,7 @@ export namespace APITokenExpiredWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -11530,7 +11530,7 @@ export namespace APITokenActivatedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -11962,7 +11962,7 @@ export namespace APITokenDeletedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -12394,7 +12394,7 @@ export namespace EnvironmentCreatedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -12826,7 +12826,7 @@ export namespace EnvironmentRenamedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -13258,7 +13258,7 @@ export namespace EnvironmentDeletedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -13690,7 +13690,7 @@ export namespace WebhookSubscriptionCreatedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -14122,7 +14122,7 @@ export namespace WebhookSubscriptionDeletedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -14554,7 +14554,7 @@ export namespace WebhookSubscriptionTargetURLChangedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -14986,7 +14986,7 @@ export namespace WebhookSubscriptionEnabledWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -15418,7 +15418,7 @@ export namespace WebhookSubscriptionDisabledWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -15850,7 +15850,7 @@ export namespace WebhookSubscriptionEventsUpdatedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -16282,7 +16282,7 @@ export namespace WebhookSubscriptionPhoneNumbersUpdatedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -16714,7 +16714,7 @@ export namespace WebhookSubscriptionRoutingHeadersSetWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -17146,7 +17146,7 @@ export namespace WebhookSubscriptionRoutingHeadersClearedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -17578,7 +17578,7 @@ export namespace TeamMemberAddedWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -18010,7 +18010,7 @@ export namespace TeamMemberSignedInWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
@@ -18442,7 +18442,7 @@ export namespace TeamMemberSignedOutWebhookEvent {
       events?: Array<string>;
 
       /**
-       * Sent without credentials, query string or fragment.
+       * Scheme and host only.
        */
       target_url?: string;
     }
