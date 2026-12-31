@@ -11,7 +11,7 @@ import { path } from '../../internal/utils/path';
  * and subscribe to webhooks when someone starts or stops sharing.
  *
  * **Coordinates** are returned in [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) format:
- * `[longitude, latitude]` or `[longitude, latitude, altitude]` if altitude is available.
+ * `[longitude, latitude]`.
  *
  * ### Reading location is poll-based
  *
@@ -24,7 +24,8 @@ import { path } from '../../internal/utils/path';
  * ### Freshness
  *
  * Each feature's `properties.updated_at` tells you when that participant's
- * location was last updated — use it to judge freshness.
+ * phone reported the location — use it to judge freshness. If a phone is off or
+ * has no signal, you get its last known location with the time it had then.
  *
  * ### Polling guidance
  *
@@ -46,6 +47,44 @@ import { path } from '../../internal/utils/path';
  */
 export class Location extends APIResource {
   /**
+   * Retrieve the current location for contacts sharing with you in a chat.
+   *
+   * The response is wrapped in the standard `{ "success": true, "data": ... }`
+   * envelope — the body is **not** a bare GeoJSON document. `data` is a
+   * [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) `FeatureCollection`
+   * with a `Feature` for each participant actively sharing their location.
+   *
+   * Works for both 1:1 and group chats. In group chats, `data.features` contains a
+   * separate feature for each participant who is sharing. Each feature's
+   * `properties.handle` identifies the user.
+   *
+   * A participant appears as soon as their first position arrives, typically within
+   * a second or two of sharing starting.
+   *
+   * Returns an empty `data.features` array if no one is sharing or no location data
+   * is available yet. If sharing started but this stays empty, see the **Location
+   * Sharing** overview.
+   *
+   * Poll this endpoint to track a moving contact. `properties.updated_at` is when
+   * each participant's phone reported the location. There is no coordinate-update
+   * webhook. See the **Location Sharing** overview for polling guidance.
+   *
+   * @example
+   * ```ts
+   * const getChatLocationResponse =
+   *   await client.chats.location.retrieve(
+   *     '975d0776-bd17-4273-8337-f346b4c661b0',
+   *   );
+   * ```
+   */
+  retrieve(chatID: string, options?: RequestOptions): APIPromise<GetChatLocationResponse> {
+    return this._client.get(path`/v3/chats/${chatID}/location`, {
+      ...options,
+      headers: buildHeaders([{ Accept: 'application/geo+json' }, options?.headers]),
+    });
+  }
+
+  /**
    * Request a contact in a chat to share their location. They receive an iMessage
    * prompt and must accept before any location is available; once they do, read
    * their location coordinates with `GET /v3/chats/{chatId}/location`.
@@ -53,6 +92,12 @@ export class Location extends APIResource {
    * The request is delivered asynchronously. The endpoint returns immediately with
    * `{ "success": true, "message": "Location request sent" }` and does not return
    * coordinates.
+   *
+   * Rejected with `409` if the recipient is already sharing — read their location
+   * with `GET /v3/chats/{chatId}/location` instead of re-requesting.
+   *
+   * Rate limited per chat, since each request prompts the recipient's device.
+   * Exceeding it returns `429` with a `Retry-After` header.
    *
    * Location requests only work in **1:1 iMessage chats** (Apple limitation):
    *
@@ -74,38 +119,33 @@ export class Location extends APIResource {
   }
 
   /**
-   * Retrieve the current location for contacts sharing with you in a chat.
+   * Stop a contact's location share with you. `handle` is required and names whose
+   * share to end.
    *
-   * The response is wrapped in the standard `{ "success": true, "data": ... }`
-   * envelope — the body is **not** a bare GeoJSON document. `data` is a
-   * [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) `FeatureCollection`
-   * with a `Feature` for each participant actively sharing their location.
+   * Returns `202` when the request is accepted. The stop is carried out on the
+   * contact's device, and the `location.sharing.stopped` webhook fires once sharing
+   * has ended.
    *
-   * Works for both 1:1 and group chats. In group chats, `data.features` contains a
-   * separate feature for each participant who is sharing. Each feature's
-   * `properties.handle` identifies the user.
+   * Sharing is per contact, so this ends that contact's share in every chat you have
+   * with them.
    *
-   * Returns an empty `data.features` array if no one is sharing or no location data
-   * is available yet. If sharing started but this stays empty, see the **Location
-   * Sharing** overview.
-   *
-   * Poll this endpoint to track a moving contact. `properties.updated_at` reflects
-   * when each participant's location was last updated. There is no coordinate-update
-   * webhook. See the **Location Sharing** overview for polling guidance.
+   * Returns `404` if the contact isn't currently sharing.
    *
    * @example
    * ```ts
-   * const getChatLocationResponse =
-   *   await client.chats.location.retrieve(
+   * const stopChatLocationSharingResponse =
+   *   await client.chats.location.stop(
    *     '975d0776-bd17-4273-8337-f346b4c661b0',
+   *     { handle: '+15551234567' },
    *   );
    * ```
    */
-  retrieve(chatID: string, options?: RequestOptions): APIPromise<GetChatLocationResponse> {
-    return this._client.get(path`/v3/chats/${chatID}/location`, {
-      ...options,
-      headers: buildHeaders([{ Accept: 'application/geo+json' }, options?.headers]),
-    });
+  stop(
+    chatID: string,
+    body: LocationStopParams,
+    options?: RequestOptions,
+  ): APIPromise<StopChatLocationSharingResponse> {
+    return this._client.delete(path`/v3/chats/${chatID}/location`, { body, ...options });
   }
 }
 
@@ -134,7 +174,7 @@ export namespace GetChatLocationResponse {
     export namespace Feature {
       export interface Geometry {
         /**
-         * [longitude, latitude] or [longitude, latitude, altitude]
+         * [longitude, latitude]
          */
         coordinates: Array<number>;
 
@@ -158,7 +198,7 @@ export namespace GetChatLocationResponse {
         locality?: string;
 
         /**
-         * When the location was last updated
+         * When the person's phone reported this location
          */
         updated_at?: string;
       }
@@ -172,9 +212,24 @@ export interface LocationRequestResponse {
   success: boolean;
 }
 
+export interface StopChatLocationSharingResponse {
+  message: string;
+
+  success: boolean;
+}
+
+export interface LocationStopParams {
+  /**
+   * Phone number (E.164 format) or email address of the contact whose share to end
+   */
+  handle: string;
+}
+
 export declare namespace Location {
   export {
     type GetChatLocationResponse as GetChatLocationResponse,
     type LocationRequestResponse as LocationRequestResponse,
+    type StopChatLocationSharingResponse as StopChatLocationSharingResponse,
+    type LocationStopParams as LocationStopParams,
   };
 }

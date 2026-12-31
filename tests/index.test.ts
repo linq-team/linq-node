@@ -454,6 +454,23 @@ describe('instantiate client', () => {
   });
 });
 
+describe('idempotency', () => {
+  test.skip('key can be set per-request', async () => {
+    const client = new LinqAPIV3({
+      baseURL: process.env['TEST_API_BASE_URL'] ?? 'http://127.0.0.1:4010',
+      apiKey: 'My API Key',
+    });
+    await client.chats.create(
+      {
+        from: '+12052535597',
+        message: {},
+        to: ['+12052532136'],
+      },
+      { idempotencyKey: 'my-idempotency-key' },
+    );
+  });
+});
+
 describe('request building', () => {
   const client = new LinqAPIV3({ apiKey: 'My API Key' });
 
