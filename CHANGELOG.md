@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.98.2](https://github.com/linq-team/linq-node/compare/v0.98.1...v0.98.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* clarify location timestamp represents phone report time ([e5346fc](https://github.com/linq-team/linq-node/commit/e5346fccf2ec4e791decd50b967a56d8d4ed6123))
+
 ## [0.98.1](https://github.com/linq-team/linq-node/compare/v0.98.0...v0.98.1) (2026-12-31)
 
 
