@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.98.1](https://github.com/linq-team/linq-node/compare/v0.98.0...v0.98.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* clarify webhook target_url contains only scheme and host ([44dc648](https://github.com/linq-team/linq-node/commit/44dc6481841aca6086160180735f31919c59f1b2))
+
 ## [0.98.0](https://github.com/linq-team/linq-node/compare/v0.97.2...v0.98.0) (2026-12-30)
 
 
